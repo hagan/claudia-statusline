@@ -1,32 +1,22 @@
-NOTICE OF THIRD-PARTY CODE
-===========================
+Claudia Statusline
+Copyright (c) 2024-2025 Claudia Statusline Contributors
 
-This project is based on and modifies code from the following source:
+Licensed under the MIT License; see the LICENSE file for the full text.
 
-Original statusline.rs
-----------------------
-Author: Peter Steinberger (@steipete)
-Source: https://gist.github.com/steipete/8396e512171d31e934f0013e5651691e
-License: Not explicitly stated (assumed all rights reserved)
+ATTRIBUTION AND ACKNOWLEDGMENTS
+===============================
 
-The original code is NOT included in this repository. It is fetched directly
-from the author's gist during the build process. Our modifications are
-distributed as a patch file (statusline.patch) that is applied to the original.
+Claudia Statusline is an independent Rust implementation of a statusline for
+Claude Code. We acknowledge and credit the original inspiration:
 
-This approach ensures:
-1. We do not redistribute the original copyrighted code
-2. Users obtain the original code directly from its source
-3. Clear separation between original work and our modifications
-4. Proper attribution to the original author
+Original Inspiration: Peter Steinberger's statusline.rs gist
+- Source: https://gist.github.com/steipete/8396e512171d31e934f0013e5651691e
+- Author: Peter Steinberger (@steipete)
+- The original gist provided the initial concept for a Claude Code statusline.
 
-Our Contributions
------------------
-The following components are our original work and are licensed under MIT:
-- statusline.patch (modifications to original)
-- Build system (Makefile, Cargo.toml)
-- Integration scripts in scripts/ directory
-- Documentation (all *.md files except this NOTICE)
-- Claude Code integration components
+This project is a complete rewrite in Rust and is now an independent work.
+The MIT License applies to the entire Claudia Statusline codebase as it exists
+in this repository.
 
-Users must comply with any license terms of the original code. Our MIT license
-applies only to our contributions, not to the original work.
+Contributors: see the GitHub contributors list for everyone who has helped
+improve this project.
