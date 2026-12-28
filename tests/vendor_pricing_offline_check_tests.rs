@@ -34,6 +34,7 @@ use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
+use serial_test::serial;
 use tempfile::TempDir;
 
 /// The real, checked-in LiteLLM snapshot fixture (see
@@ -218,7 +219,10 @@ fn write_fixture_with_one_mutated_rate(dest: &Path) -> (String, f64, f64) {
 // (a) A baseline generated from the fixture, checked against the SAME
 //     fixture, reports OK / exit 0.
 // ---------------------------------------------------------------------------
+// Each test writes and runs fresh executables; running them at the same
+// time lets another thread fork while a file is still open for writing (ETXTBSY).
 #[test]
+#[serial]
 fn vendor_pricing_check_passes_against_a_freshly_generated_baseline() {
     if skip_if_tools_missing() {
         return;
@@ -259,6 +263,7 @@ fn vendor_pricing_check_passes_against_a_freshly_generated_baseline() {
 //     show a diff.
 // ---------------------------------------------------------------------------
 #[test]
+#[serial]
 fn vendor_pricing_check_detects_a_mutated_upstream_rate() {
     if skip_if_tools_missing() {
         return;
@@ -310,6 +315,7 @@ fn vendor_pricing_check_detects_a_mutated_upstream_rate() {
 //     served fixture untouched) also makes `--check` fail.
 // ---------------------------------------------------------------------------
 #[test]
+#[serial]
 fn vendor_pricing_check_detects_a_hand_edited_checked_in_table() {
     if skip_if_tools_missing() {
         return;
